@@ -1,8 +1,8 @@
-import { Component, ErrorInfo, ReactNode } from 'react'
+import { Component, ErrorInfo, ReactElement, ReactNode } from 'react'
 //TODO: 서버 에러는 최상위 errorboundary에서 처리.
 interface Props {
   children?: ReactNode
-  fallback?: JSX.Element | null
+  fallback?: ReactElement | null
 }
 
 interface State {

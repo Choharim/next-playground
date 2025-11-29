@@ -23,22 +23,23 @@ interface Props<T = string> extends Omit<ComponentProps<'select'>, 'value'> {
   options: Readonly<Array<OptionData>>
   selectedValue: T
   setSelectedValue: (value: T) => void
+  placeholder?: string
 }
 
 type DropdownProps = CombineType<
   Props,
-  RequireOnlyOne<Pick<ComponentProps<'select'>, 'placeholder' | 'defaultValue'>>
+  RequireOnlyOne<Pick<Props, 'placeholder' | 'defaultValue'>>
 >
 
 const Dropdown = ({
   options,
   selectedValue,
   setSelectedValue,
-
+  placeholder,
+  defaultValue,
   children,
   ...selectAttributes
 }: DropdownProps) => {
-  const { placeholder, defaultValue } = selectAttributes
 
   useEffect(() => {
     if (!!defaultValue) {
@@ -81,7 +82,7 @@ const Dropdown = ({
         onChange={handleChange}
         css={hiddenElement}
       >
-        {!!placeholder && <option>{placeholder}</option>}
+        {placeholder ? <option>{placeholder}</option> : null}
 
         {options.map((option) => (
           <option key={option.value} value={option.value}>

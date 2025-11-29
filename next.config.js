@@ -12,6 +12,8 @@ const nextConfig = {
   compiler: {
     emotion: true,
   },
+  // Turbopack 설정 (빈 객체로 설정하여 webpack 경고 해결)
+  turbopack: {},
 }
 
 module.exports = nextConfig

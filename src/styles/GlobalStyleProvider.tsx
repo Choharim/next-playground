@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import localFont from '@next/font/local'
+import localFont from 'next/font/local'
 import { Global, Theme, ThemeProvider } from '@emotion/react'
 
 import { COLOR } from '@/styles/constants/color'

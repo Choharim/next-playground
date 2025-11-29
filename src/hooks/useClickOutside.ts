@@ -1,7 +1,7 @@
 import { RefObject, useEffect } from 'react'
 
 type Props = {
-  target: RefObject<HTMLDivElement> | null
+  target: RefObject<HTMLDivElement | null>
   callabck: () => void
 }
 const useClickOutside = ({ target, callabck }: Props) => {

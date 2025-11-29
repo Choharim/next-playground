@@ -3,7 +3,7 @@ import { RefObject, useEffect } from 'react'
 type Props = {
   onCallback: IntersectionObserverCallback
   options?: IntersectionObserverInit
-  targetRef: RefObject<HTMLElement> | null
+  targetRef: RefObject<HTMLElement | null>
 }
 
 const useIntersectionObserver = ({ targetRef, onCallback, options }: Props) => {

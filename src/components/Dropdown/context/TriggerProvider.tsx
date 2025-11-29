@@ -11,7 +11,7 @@ import {
 export interface TriggerValueContextProps {
   isOpen: boolean
 
-  inputRef: RefObject<HTMLInputElement>
+  inputRef: RefObject<HTMLInputElement | null>
 }
 
 export interface TriggerActionContextProps {
